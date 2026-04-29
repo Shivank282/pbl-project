@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Plan - DietX</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="workout-page">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">DietX</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="diet.html">Diet Plan</a></li>
+      <li><a href="workout.html" class="active">Workout</a></li>
+      <li><a href="progress.html">Progress Tracker 📈</a></li>
+      <li><a href="motivation.html">Motivation 🔥</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Workout Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">7-Day Workout Plan</h1>
+      <p class="page-subtitle">Personalized workout routine based on your fitness goals</p>
+      
+      <div class="user-profile-summary">
+        <div class="profile-card">
+          <h3><i class="fas fa-dumbbell"></i> Your Workout Profile</h3>
+          <div class="profile-details" id="workoutProfileSummary">
+            <p>Complete your profile on the Home page to see your personalized workout plan</p>
+            <a href="index.html#bmi" class="btn btn-primary">Complete Profile <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workout Schedule -->
+  <section class="workout-schedule-section">
+    <div class="container">
+      <div class="week-navigation">
+        <button class="btn btn-secondary" id="prevWeek">
+          <i class="fas fa-chevron-left"></i> Previous Week
+        </button>
+        <h2 id="currentWeek">Week 1 Workout Schedule</h2>
+        <button class="btn btn-secondary" id="nextWeek">
+          Next Week <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Workout Days -->
+      <div class="workout-days-container" id="workoutContainer">
+        <!-- Workout plan will be generated here by JavaScript -->
+        <div class="empty-state">
+          <i class="fas fa-dumbbell empty-icon"></i>
+          <h3>No Workout Plan Generated Yet</h3>
+          <p>Complete your profile on the Home page to generate your personalized workout plan</p>
+          <a href="index.html#bmi" class="btn btn-primary">Go to Home Page</a>
+        </div>
+      </div>
+
+      <!-- Workout Tips -->
+      <div class="workout-tips">
+        <h2><i class="fas fa-lightbulb"></i> Workout Tips</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3><i class="fas fa-heartbeat"></i> Warm-Up</h3>
+            <p>Always warm up for 5-10 minutes before starting your workout to prevent injuries.</p>
+          </div>
+          <div class="tip-card">
+            <h3><i class="fas fa-stopwatch"></i> Rest Periods</h3>
+            <p>Take 30-90 seconds rest between sets for optimal muscle recovery.</p>
+          </div>
+          <div class="tip-card">
+            <h3><i class="fas fa-water"></i> Stay Hydrated</h3>
+            <p>Drink water before, during, and after your workout to stay hydrated.</p>
+          </div>
+          <div class="tip-card">
+            <h3><i class="fas fa-progress"></i> Progressive Overload</h3>
+            <p>Gradually increase weight or reps each week to continue making progress.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise Library -->
+      <div class="exercise-library">
+        <h2><i class="fas fa-book"></i> Exercise Library</h2>
+        <div class="exercise-filter">
+          <button class="btn btn-secondary active" data-category="all">All Exercises</button>
+          <button class="btn btn-secondary" data-category="cardio">Cardio</button>
+          <button class="btn btn-secondary" data-category="strength">Strength</button>
+          <button class="btn btn-secondary" data-category="flexibility">Flexibility</button>
+        </div>
+        
+        <div class="exercise-grid" id="exerciseLibrary">
+          <!-- Exercises will be loaded by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h2 class="logo">DietX</h2>
+          <p>Your personal fitness companion for a healthier lifestyle</p>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="diet.html">Diet Plan</a></li>
+            <li><a href="workout.html">Workout</a></li>
+            <li><a href="progress.html">Progress Tracker</a></li>
+            <li><a href="motivation.html">Motivation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> support@dietx.com</p>
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 DietX - Smart Diet Planner. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Workout page specific functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load user data
+      const userData = getUserDetails();
+      
+      if (userData) {
+        // Update profile summary
+        updateWorkoutProfileSummary(userData);
+        
+        // Generate workout plan
+        generateWorkout();
+        
+        // Load exercise library
+        loadExerciseLibrary();
+      }
+      
+      // Week navigation
+      let currentWeek = 1;
+      document.getElementById('prevWeek').addEventListener('click', function() {
+        if (currentWeek > 1) {
+          currentWeek--;
+          updateWeekDisplay();
+        }
+      });
+      
+      document.getElementById('nextWeek').addEventListener('click', function() {
+        currentWeek++;
+        updateWeekDisplay();
+      });
+      
+      // Exercise filter
+      document.querySelectorAll('.exercise-filter button').forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          document.querySelectorAll('.exercise-filter button').forEach(btn => {
+            btn.classList.remove('active');
+          });
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          // Filter exercises
+          const category = this.dataset.category;
+          filterExercises(category);
+        });
+      });
+      
+      // Mobile menu toggle
+      document.querySelector('.menu-toggle').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+      });
+      
+      function updateWeekDisplay() {
+        document.getElementById('currentWeek').textContent = `Week ${currentWeek} Workout Schedule`;
+        generateWorkout(currentWeek);
+      }
+      
+      function updateWorkoutProfileSummary(userData) {
+        const bmi = calculateBMI(userData.weight, userData.height);
+        const bodyType = getBodyType(bmi);
+        
+        document.getElementById('workoutProfileSummary').innerHTML = `
+          <div class="profile-stats">
+            <div class="stat">
+              <span class="stat-label">Goal</span>
+              <span class="stat-value">${getGoalText(userData.goal)}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Body Type</span>
+              <span class="stat-value">${bodyType}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Activity Level</span>
+              <span class="stat-value">${getActivityText(userData.activity)}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Recommended</span>
+              <span class="stat-value">${getWorkoutFrequency(userData.goal)} days/week</span>
+            </div>
+          </div>
+          <a href="index.html#bmi" class="btn btn-secondary">Edit Profile</a>
+        `;
+      }
+      
+      function getGoalText(goal) {
+        const goals = {
+          'lose': 'Weight Loss',
+          'maintain': 'Maintenance',
+          'gain': 'Muscle Gain'
+        };
+        return goals[goal] || goal;
+      }
+      
+      function getActivityText(activity) {
+        const activities = {
+          'sedentary': 'Sedentary',
+          'light': 'Light',
+          'moderate': 'Moderate',
+          'active': 'Active'
+        };
+        return activities[activity] || activity;
+      }
+      
+      function getWorkoutFrequency(goal) {
+        const frequencies = {
+          'lose': '5-6',
+          'maintain': '4-5',
+          'gain': '5-6'
+        };
+        return frequencies[goal] || '4-5';
+      }
+      
+      function filterExercises(category) {
+        const exercises = document.querySelectorAll('.exercise-card');
+        
+        exercises.forEach(exercise => {
+          if (category === 'all' || exercise.dataset.category === category) {
+            exercise.style.display = 'block';
+          } else {
+            exercise.style.display = 'none';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

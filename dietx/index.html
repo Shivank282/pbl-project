@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DietX - Smart Diet Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">DietX</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="diet.html">Diet Plan</a></li>
+    <li><a href="workout.html">Workout</a></li>
+    <li><a href="progress.html">Progress Tracker 📈</a></li>
+    <li><a href="motivation.html">Motivation 🔥</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Transform Your Body with DietX</h1>
+    <p class="hero-subtitle">Get personalized diet plans, workout routines, and track your progress all in one place</p>
+    <a href="#bmi" class="btn btn-primary">Get Started <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- BMI & Goal Calculator -->
+<section class="bmi-section" id="bmi">
+  <div class="container">
+    <h2 class="section-title">BMI & Goal Calculator</h2>
+    <p class="section-subtitle">Enter your details once to get personalized recommendations across all pages</p>
+    
+    <div class="bmi-container">
+      <form id="bmiForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age"><i class="fas fa-birthday-cake"></i> Age (years)</label>
+            <input type="number" id="age" min="10" max="100" placeholder="e.g., 25" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+            <select id="gender" required>
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="height"><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+            <input type="number" id="height" min="100" max="250" placeholder="e.g., 175" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="weight"><i class="fas fa-weight"></i> Weight (kg)</label>
+            <input type="number" id="weight" min="30" max="300" placeholder="e.g., 70" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="goal"><i class="fas fa-bullseye"></i> Goal</label>
+            <select id="goal" required>
+              <option value="">Select Goal</option>
+              <option value="lose">Lose Weight</option>
+              <option value="maintain">Maintain Weight</option>
+              <option value="gain">Gain Weight</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="dietType"><i class="fas fa-utensils"></i> Diet Preference</label>
+            <select id="dietType" required>
+              <option value="">Select Diet Type</option>
+              <option value="veg">Vegetarian</option>
+              <option value="nonveg">Non-Vegetarian</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="activity"><i class="fas fa-running"></i> Activity Level</label>
+            <select id="activity" required>
+              <option value="">Select Activity</option>
+              <option value="sedentary">Sedentary (Little/No Exercise)</option>
+              <option value="light">Lightly Active (1-3 days/week)</option>
+              <option value="moderate">Moderately Active (3-5 days/week)</option>
+              <option value="active">Very Active (6-7 days/week)</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary btn-large">
+            <i class="fas fa-calculator"></i> Calculate & Save Profile
+          </button>
+          <p class="form-note">Your data will be saved for all pages. You can update it anytime.</p>
+        </div>
+      </form>
+
+      <div class="bmi-result" id="bmiResult">
+        <div class="result-content">
+          <h3><i class="fas fa-chart-line"></i> Your Health Analysis</h3>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label">BMI Score</span>
+              <span class="result-value" id="bmiScore">--</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Body Type</span>
+              <span class="result-value" id="bodyType">--</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Daily Calories</span>
+              <span class="result-value" id="dailyCalories">-- kcal</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Weekly Goal</span>
+              <span class="result-value" id="weeklyGoal">--</span>
+            </div>
+          </div>
+          <div class="bmi-status" id="bmiStatus">
+            <div class="status-bar">
+              <div class="status-fill" id="statusFill"></div>
+            </div>
+            <div class="status-labels">
+              <span>Underweight</span>
+              <span>Normal</span>
+              <span>Overweight</span>
+              <span>Obese</span>
+            </div>
+          </div>
+          <p class="result-advice" id="resultAdvice">Complete the form to see personalized advice</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="profile-actions">
+      <button class="btn btn-secondary" id="updateProfile">
+        <i class="fas fa-user-edit"></i> Update Profile
+      </button>
+      <button class="btn btn-secondary" id="clearData">
+        <i class="fas fa-trash-alt"></i> Clear Data
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Features Preview -->
+<section class="features-section">
+  <div class="container">
+    <h2 class="section-title">Your Complete Fitness Solution</h2>
+    
+    <div class="features-grid">
+      <a href="diet.html" class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <h3>Personalized Diet Plan</h3>
+        <p>Get custom meal plans based on your diet preference (Veg/Non-Veg)</p>
+        <span class="feature-link">View Diet Plan <i class="fas fa-arrow-right"></i></span>
+      </a>
+      
+      <a href="workout.html" class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-dumbbell"></i>
+        </div>
+        <h3>7-Day Workout Routine</h3>
+        <p>Full week workout schedule tailored to your fitness goals</p>
+        <span class="feature-link">View Workouts <i class="fas fa-arrow-right"></i></span>
+      </a>
+      
+      <a href="progress.html" class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Progress Tracker</h3>
+        <p>Track your daily weight and monitor your fitness journey</p>
+        <span class="feature-link">Track Progress <i class="fas fa-arrow-right"></i></span>
+      </a>
+      
+      <a href="motivation.html" class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-fire"></i>
+        </div>
+        <h3>Daily Motivation</h3>
+        <p>Get inspired with daily quotes, tips, and success stories</p>
+        <span class="feature-link">Get Motivated <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h2 class="logo">DietX</h2>
+        <p>Your personal fitness companion for a healthier lifestyle</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="diet.html">Diet Plan</a></li>
+          <li><a href="workout.html">Workout</a></li>
+          <li><a href="progress.html">Progress Tracker</a></li>
+          <li><a href="motivation.html">Motivation</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-envelope"></i> support@dietx.com</p>
+        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Fitness Street, Health City</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2023 DietX - Smart Diet Planner. All rights reserved.</p>
+      <p>This tool is for informational purposes only. Consult a healthcare professional for medical advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Initialize the app
+  document.addEventListener('DOMContentLoaded', function() {
+    // Load saved user data if exists
+    const userData = getUserDetails();
+    if (userData) {
+      populateForm(userData);
+      calculateAndDisplayResults(userData);
+    }
+    
+    // Setup form submission
+    document.getElementById('bmiForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      saveUserDetails(e);
+    });
+    
+    // Setup update profile button
+    document.getElementById('updateProfile').addEventListener('click', function() {
+      document.getElementById('bmi').scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    // Setup clear data button
+    document.getElementById('clearData').addEventListener('click', function() {
+      if (confirm("Are you sure you want to clear all your data? This will reset your profile.")) {
+        localStorage.clear();
+        location.reload();
+      }
+    });
+    
+    // Mobile menu toggle
+    document.querySelector('.menu-toggle').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+  });
+</script>
+</body>
+</html>

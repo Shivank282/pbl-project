@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Tracker - DietX</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="progress-page">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">DietX</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="diet.html">Diet Plan</a></li>
+      <li><a href="workout.html">Workout</a></li>
+      <li><a href="progress.html" class="active">Progress Tracker 📈</a></li>
+      <li><a href="motivation.html">Motivation 🔥</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Progress Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">Progress Tracker</h1>
+      <p class="page-subtitle">Track your fitness journey and monitor your achievements</p>
+    </div>
+  </section>
+
+  <!-- Progress Tracker -->
+  <section class="progress-tracker-section">
+    <div class="container">
+      <div class="tracker-controls">
+        <div class="add-entry-card">
+          <h3><i class="fas fa-plus-circle"></i> Add Today's Progress</h3>
+          <p id="todayDate">Loading date...</p>
+          
+          <form id="progressForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="progressWeight"><i class="fas fa-weight"></i> Today's Weight (kg)</label>
+                <input type="number" id="progressWeight" step="0.1" min="30" max="300" placeholder="e.g., 70.5" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="dietFollowed"><i class="fas fa-check-circle"></i> Diet Followed</label>
+                <select id="dietFollowed" required>
+                  <option value="">Select Option</option>
+                  <option value="fully">Fully Followed</option>
+                  <option value="partially">Partially Followed</option>
+                  <option value="not">Not Followed</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="workoutDone"><i class="fas fa-dumbbell"></i> Workout Completed</label>
+                <select id="workoutDone" required>
+                  <option value="">Select Option</option>
+                  <option value="yes">Yes, Completed</option>
+                  <option value="partial">Partially Completed</option>
+                  <option value="no">Not Completed</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="progressNotes"><i class="fas fa-sticky-note"></i> Notes (Optional)</label>
+              <textarea id="progressNotes" rows="2" placeholder="How are you feeling today? Any challenges or achievements?"></textarea>
+            </div>
+            
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Today's Entry
+              </button>
+              <p class="form-note">You can only add one entry per day. Previous entries for today will be replaced.</p>
+            </div>
+          </form>
+        </div>
+        
+        <div class="progress-stats-card">
+          <h3><i class="fas fa-chart-line"></i> Progress Summary</h3>
+          <div class="stats-grid" id="progressStats">
+            <!-- Stats will be loaded by JavaScript -->
+            <div class="stat-item">
+              <span class="stat-label">Total Entries</span>
+              <span class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Days Tracked</span>
+              <span class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Weight Change</span>
+              <span class="stat-value">0 kg</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Consistency</span>
+              <span class="stat-value">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Chart -->
+      <div class="progress-chart-container">
+        <h2><i class="fas fa-chart-line"></i> Weight Progress Chart</h2>
+        <div class="chart-controls">
+          <button class="btn btn-secondary active" data-range="7">Last 7 Days</button>
+          <button class="btn btn-secondary" data-range="30">Last 30 Days</button>
+          <button class="btn btn-secondary" data-range="90">Last 90 Days</button>
+          <button class="btn btn-secondary" data-range="all">All Time</button>
+        </div>
+        <canvas id="progressChart"></canvas>
+      </div>
+
+      <!-- Progress History -->
+      <div class="progress-history">
+        <h2><i class="fas fa-history"></i> Progress History</h2>
+        <div class="history-controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchProgress" placeholder="Search entries...">
+          </div>
+          <button class="btn btn-secondary" id="exportData">
+            <i class="fas fa-download"></i> Export Data
+          </button>
+        </div>
+        
+        <div class="history-table-container">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Weight</th>
+                <th>Diet</th>
+                <th>Workout</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="progressHistory">
+              <!-- Progress entries will be loaded here -->
+              <tr>
+                <td colspan="6" class="empty-table">No progress entries yet. Add your first entry above!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="history-pagination">
+          <button class="btn btn-secondary" id="prevPage" disabled>
+            <i class="fas fa-chevron-left"></i> Previous
+          </button>
+          <span id="pageInfo">Page 1 of 1</span>
+          <button class="btn btn-secondary" id="nextPage" disabled>
+            Next <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Goals -->
+      <div class="progress-goals">
+        <h2><i class="fas fa-bullseye"></i> Your Goals</h2>
+        <div class="goals-container" id="goalsContainer">
+          <!-- Goals will be loaded by JavaScript -->
+          <div class="goal-card">
+            <h3><i class="fas fa-weight"></i> Weight Goal</h3>
+            <p>Set your initial goal on the Home page</p>
+            <a href="index.html#bmi" class="btn btn-secondary">Set Goal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h2 class="logo">DietX</h2>
+          <p>Your personal fitness companion for a healthier lifestyle</p>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="diet.html">Diet Plan</a></li>
+            <li><a href="workout.html">Workout</a></li>
+            <li><a href="progress.html">Progress Tracker</a></li>
+            <li><a href="motivation.html">Motivation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> support@dietx.com</p>
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 DietX - Smart Diet Planner. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Progress page specific functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set today's date
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+      document.getElementById('todayDate').textContent = formattedDate;
+      
+      // Load progress data
+      let progressData = JSON.parse(localStorage.getItem('progressData')) || [];
+      let currentPage = 1;
+      const entriesPerPage = 10;
+      let chart = null;
+      
+      // Initialize page
+      updateProgressDisplay();
+      renderProgressChart('7');
+      loadGoals();
+      
+      // Form submission
+      document.getElementById('progressForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addProgressEntry();
+      });
+      
+      // Chart range buttons
+      document.querySelectorAll('.chart-controls button').forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          document.querySelectorAll('.chart-controls button').forEach(btn => {
+            btn.classList.remove('active');
+          });
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          // Update chart
+          const range = this.dataset.range;
+          renderProgressChart(range);
+        });
+      });
+      
+      // Search functionality
+      document.getElementById('searchProgress').addEventListener('input', function() {
+        currentPage = 1;
+        updateProgressDisplay();
+      });
+      
+      // Export data
+      document.getElementById('exportData').addEventListener('click', function() {
+        exportProgressData();
+      });
+      
+      // Pagination
+      document.getElementById('prevPage').addEventListener('click', function() {
+        if (currentPage > 1) {
+          currentPage--;
+          updateProgressDisplay();
+        }
+      });
+      
+      document.getElementById('nextPage').addEventListener('click', function() {
+        const totalPages = Math.ceil(getFilteredEntries().length / entriesPerPage);
+        if (currentPage < totalPages) {
+          currentPage++;
+          updateProgressDisplay();
+        }
+      });
+      
+      // Mobile menu toggle
+      document.querySelector('.menu-toggle').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+      });
+      
+      function addProgressEntry() {
+        const weight = parseFloat(document.getElementById('progressWeight').value);
+        const dietFollowed = document.getElementById('dietFollowed').value;
+        const workoutDone = document.getElementById('workoutDone').value;
+        const notes = document.getElementById('progressNotes').value;
+        
+        if (!weight || !dietFollowed || !workoutDone) {
+          alert('Please fill all required fields');
+          return;
+        }
+        
+        // Check if entry for today already exists
+        const todayStr = today.toISOString().split('T')[0];
+        const existingIndex = progressData.findIndex(entry => entry.date === todayStr);
+        
+        const newEntry = {
+          date: todayStr,
+          displayDate: formattedDate,
+          weight: weight,
+          dietFollowed: dietFollowed,
+          workoutDone: workoutDone,
+          notes: notes,
+          timestamp: new Date().getTime()
+        };
+        
+        if (existingIndex !== -1) {
+          // Replace existing entry for today
+          progressData[existingIndex] = newEntry;
+        } else {
+          // Add new entry
+          progressData.push(newEntry);
+        }
+        
+        // Sort by date (newest first)
+        progressData.sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        // Save to localStorage
+        localStorage.setItem('progressData', JSON.stringify(progressData));
+        
+        // Reset form
+        document.getElementById('progressForm').reset();
+        
+        // Update display
+        updateProgressDisplay();
+        renderProgressChart('7');
+        updateProgressStats();
+        
+        alert('Progress saved successfully!');
+      }
+      
+      function updateProgressDisplay() {
+        const entries = getFilteredEntries();
+        const totalPages = Math.ceil(entries.length / entriesPerPage);
+        
+        // Update pagination info
+        document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages || 1}`;
+        
+        // Enable/disable pagination buttons
+        document.getElementById('prevPage').disabled = currentPage <= 1;
+        document.getElementById('nextPage').disabled = currentPage >= totalPages;
+        
+        // Get entries for current page
+        const startIndex = (currentPage - 1) * entriesPerPage;
+        const endIndex = startIndex + entriesPerPage;
+        const pageEntries = entries.slice(startIndex, endIndex);
+        
+        // Update table
+        const tableBody = document.getElementById('progressHistory');
+        
+        if (pageEntries.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="6" class="empty-table">No progress entries found. Add your first entry above!</td>
+            </tr>
+          `;
+        } else {
+          tableBody.innerHTML = '';
+          
+          pageEntries.forEach(entry => {
+            const row = document.createElement('tr');
+            
+            // Get diet and workout icons
+            const dietIcon = getDietIcon(entry.dietFollowed);
+            const workoutIcon = getWorkoutIcon(entry.workoutDone);
+            
+            row.innerHTML = `
+              <td>${entry.displayDate}</td>
+              <td><strong>${entry.weight} kg</strong></td>
+              <td>${dietIcon}</td>
+              <td>${workoutIcon}</td>
+              <td>${entry.notes || '-'}</td>
+              <td>
+                <button class="btn-icon delete-entry" data-date="${entry.date}">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            `;
+            
+            tableBody.appendChild(row);
+          });
+          
+          // Add delete event listeners
+          document.querySelectorAll('.delete-entry').forEach(button => {
+            button.addEventListener('click', function() {
+              const date = this.dataset.date;
+              deleteEntry(date);
+            });
+          });
+        }
+        
+        updateProgressStats();
+      }
+      
+      function getFilteredEntries() {
+        const searchTerm = document.getElementById('searchProgress').value.toLowerCase();
+        
+        if (!searchTerm) {
+          return [...progressData];
+        }
+        
+        return progressData.filter(entry => {
+          return entry.displayDate.toLowerCase().includes(searchTerm) ||
+                 entry.notes.toLowerCase().includes(searchTerm) ||
+                 entry.weight.toString().includes(searchTerm);
+        });
+      }
+      
+      function getDietIcon(dietStatus) {
+        const icons = {
+          'fully': '<i class="fas fa-check-circle" style="color: #00ff7f;"></i> Fully',
+          'partially': '<i class="fas fa-minus-circle" style="color: #ffa500;"></i> Partial',
+          'not': '<i class="fas fa-times-circle" style="color: #ff4444;"></i> Not'
+        };
+        return icons[dietStatus] || dietStatus;
+      }
+      
+      function getWorkoutIcon(workoutStatus) {
+        const icons = {
+          'yes': '<i class="fas fa-check-circle" style="color: #00ff7f;"></i> Yes',
+          'partial': '<i class="fas fa-minus-circle" style="color: #ffa500;"></i> Partial',
+          'no': '<i class="fas fa-times-circle" style="color: #ff4444;"></i> No'
+        };
+        return icons[workoutStatus] || workoutStatus;
+      }
+      
+      function deleteEntry(date) {
+        if (confirm('Are you sure you want to delete this entry?')) {
+          progressData = progressData.filter(entry => entry.date !== date);
+          localStorage.setItem('progressData', JSON.stringify(progressData));
+          updateProgressDisplay();
+          renderProgressChart('7');
+        }
+      }
+      
+      function updateProgressStats() {
+        if (progressData.length === 0) {
+          document.getElementById('progressStats').innerHTML = `
+            <div class="stat-item">
+              <span class="stat-label">Total Entries</span>
+              <span class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Days Tracked</span>
+              <span class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Weight Change</span>
+              <span class="stat-value">0 kg</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Consistency</span>
+              <span class="stat-value">0%</span>
+            </div>
+          `;
+          return;
+        }
+        
+        // Calculate stats
+        const totalEntries = progressData.length;
+        
+        // Get unique days
+        const uniqueDays = [...new Set(progressData.map(entry => entry.date))].length;
+        
+        // Weight change (first vs last)
+        const sortedByDate = [...progressData].sort((a, b) => new Date(a.date) - new Date(b.date));
+        const firstWeight = sortedByDate[0].weight;
+        const lastWeight = sortedByDate[sortedByDate.length - 1].weight;
+        const weightChange = (lastWeight - firstWeight).toFixed(1);
+        
+        // Consistency (percentage of days with fully followed diet and completed workout)
+        const consistentEntries = progressData.filter(entry => 
+          entry.dietFollowed === 'fully' && entry.workoutDone === 'yes'
+        ).length;
+        const consistency = Math.round((consistentEntries / totalEntries) * 100);
+        
+        document.getElementById('progressStats').innerHTML = `
+          <div class="stat-item">
+            <span class="stat-label">Total Entries</span>
+            <span class="stat-value">${totalEntries}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Days Tracked</span>
+            <span class="stat-value">${uniqueDays}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Weight Change</span>
+            <span class="stat-value">${weightChange > 0 ? '+' : ''}${weightChange} kg</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Consistency</span>
+            <span class="stat-value">${consistency}%</span>
+          </div>
+        `;
+      }
+      
+      function renderProgressChart(range) {
+        // Sort data by date
+        const sortedData = [...progressData].sort((a, b) => new Date(a.date) - new Date(b.date));
+        
+        // Filter by date range
+        let filteredData = sortedData;
+        if (range !== 'all') {
+          const days = parseInt(range);
+          const cutoffDate = new Date();
+          cutoffDate.setDate(cutoffDate.getDate() - days);
+          
+          filteredData = sortedData.filter(entry => {
+            const entryDate = new Date(entry.date);
+            return entryDate >= cutoffDate;
+          });
+        }
+        
+        // Prepare chart data
+        const labels = filteredData.map(entry => {
+          const date = new Date(entry.date);
+          return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        });
+        
+        const weights = filteredData.map(entry => entry.weight);
+        
+        // Get canvas context
+        const ctx = document.getElementById('progressChart').getContext('2d');
+        
+        // Destroy previous chart if exists
+        if (chart) {
+          chart.destroy();
+        }
+        
+        // Create new chart
+        chart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Weight (kg)',
+              data: weights,
+              borderColor: '#FFA500',
+              backgroundColor: 'rgba(255, 165, 0, 0.1)',
+              borderWidth: 2,
+              fill: true,
+              tension: 0.4
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              },
+              tooltip: {
+                mode: 'index',
+                intersect: false
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: false,
+                title: {
+                  display: true,
+                  text: 'Weight (kg)'
+                }
+              },
+              x: {
+                title: {
+                  display: true,
+                  text: 'Date'
+                }
+              }
+            }
+          }
+        });
+      }
+      
+      function exportProgressData() {
+        if (progressData.length === 0) {
+          alert('No data to export');
+          return;
+        }
+        
+        // Convert to CSV
+        const headers = ['Date', 'Weight (kg)', 'Diet Followed', 'Workout Completed', 'Notes'];
+        const csvRows = [headers.join(',')];
+        
+        progressData.forEach(entry => {
+          const row = [
+            entry.displayDate,
+            entry.weight,
+            entry.dietFollowed,
+            entry.workoutDone,
+            `"${(entry.notes || '').replace(/"/g, '""')}"`
+          ];
+          csvRows.push(row.join(','));
+        });
+        
+        const csvString = csvRows.join('\n');
+        const blob = new Blob([csvString], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        
+        a.setAttribute('hidden', '');
+        a.setAttribute('href', url);
+        a.setAttribute('download', `dietx_progress_${today.toISOString().split('T')[0]}.csv`);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      
+      function loadGoals() {
+        const userData = getUserDetails();
+        const goalsContainer = document.getElementById('goalsContainer');
+        
+        if (!userData) {
+          goalsContainer.innerHTML = `
+            <div class="goal-card">
+              <h3><i class="fas fa-bullseye"></i> Set Your Goals</h3>
+              <p>Complete your profile on the Home page to set personalized goals</p>
+              <a href="index.html#bmi" class="btn btn-primary">Set Goals</a>
+            </div>
+          `;
+          return;
+        }
+        
+        const bmi = calculateBMI(userData.weight, userData.height);
+        const bodyType = getBodyType(bmi);
+        const calories = getCalories(bmi, userData.goal, userData.gender, userData.activity);
+        
+        let targetWeight = userData.weight;
+        let timeline = 'Ongoing';
+        
+        if (userData.goal === 'lose') {
+          targetWeight = (userData.weight * 0.9).toFixed(1); // 10% weight loss
+          timeline = '12 weeks';
+        } else if (userData.goal === 'gain') {
+          targetWeight = (userData.weight * 1.1).toFixed(1); // 10% weight gain
+          timeline = '12 weeks';
+        }
+        
+        goalsContainer.innerHTML = `
+          <div class="goal-card">
+            <h3><i class="fas fa-weight"></i> Weight Goal</h3>
+            <div class="goal-progress">
+              <div class="goal-current">Current: ${userData.weight} kg</div>
+              <div class="goal-target">Target: ${targetWeight} kg</div>
+              <div class="goal-timeline">Timeline: ${timeline}</div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${userData.goal === 'maintain' ? '100' : '50'}%"></div>
+            </div>
+          </div>
+          
+          <div class="goal-card">
+            <h3><i class="fas fa-utensils"></i> Diet Goal</h3>
+            <div class="goal-progress">
+              <div class="goal-current">Calories: ${calories} kcal/day</div>
+              <div class="goal-target">Type: ${userData.dietType === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</div>
+              <div class="goal-timeline">Consistency: Daily</div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 75%"></div>
+            </div>
+          </div>
+          
+          <div class="goal-card">
+            <h3><i class="fas fa-dumbbell"></i> Workout Goal</h3>
+            <div class="goal-progress">
+              <div class="goal-current">Goal: ${getGoalText(userData.goal)}</div>
+              <div class="goal-target">Activity: ${getActivityText(userData.activity)}</div>
+              <div class="goal-timeline">Frequency: ${getWorkoutFrequency(userData.goal)} days/week</div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 60%"></div>
+            </div>
+          </div>
+        `;
+      }
+      
+      function getGoalText(goal) {
+        const goals = {
+          'lose': 'Weight Loss',
+          'maintain': 'Maintenance',
+          'gain': 'Muscle Gain'
+        };
+        return goals[goal] || goal;
+      }
+      
+      function getActivityText(activity) {
+        const activities = {
+          'sedentary': 'Sedentary',
+          'light': 'Light',
+          'moderate': 'Moderate',
+          'active': 'Active'
+        };
+        return activities[activity] || activity;
+      }
+      
+      function getWorkoutFrequency(goal) {
+        const frequencies = {
+          'lose': '5-6',
+          'maintain': '4-5',
+          'gain': '5-6'
+        };
+        return frequencies[goal] || '4-5';
+      }
+    });
+  </script>
+</body>
+</html>

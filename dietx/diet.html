@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diet Plan - DietX</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="diet-page">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">DietX</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="diet.html" class="active">Diet Plan</a></li>
+      <li><a href="workout.html">Workout</a></li>
+      <li><a href="progress.html">Progress Tracker 📈</a></li>
+      <li><a href="motivation.html">Motivation 🔥</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Diet Plan Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">Your Personalized Diet Plan</h1>
+      <p class="page-subtitle">Custom meal plans based on your profile and diet preference</p>
+      
+      <div class="user-profile-summary">
+        <div class="profile-card">
+          <h3><i class="fas fa-user-circle"></i> Your Profile Summary</h3>
+          <div class="profile-details" id="profileSummary">
+            <p>Complete your profile on the Home page to see your personalized diet plan</p>
+            <a href="index.html#bmi" class="btn btn-primary">Complete Profile <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diet Plan Content -->
+  <section class="diet-plan-section">
+    <div class="container">
+      <div class="diet-controls">
+        <div class="diet-type-selector">
+          <button class="btn btn-secondary active" data-day="all">
+            <i class="fas fa-calendar-alt"></i> All Days
+          </button>
+          <button class="btn btn-secondary" data-day="monday">
+            <i class="fas fa-calendar-day"></i> Monday
+          </button>
+          <button class="btn btn-secondary" data-day="tuesday">
+            <i class="fas fa-calendar-day"></i> Tuesday
+          </button>
+          <button class="btn btn-secondary" data-day="wednesday">
+            <i class="fas fa-calendar-day"></i> Wednesday
+          </button>
+          <button class="btn btn-secondary" data-day="thursday">
+            <i class="fas fa-calendar-day"></i> Thursday
+          </button>
+          <button class="btn btn-secondary" data-day="friday">
+            <i class="fas fa-calendar-day"></i> Friday
+          </button>
+          <button class="btn btn-secondary" data-day="saturday">
+            <i class="fas fa-calendar-day"></i> Saturday
+          </button>
+          <button class="btn btn-secondary" data-day="sunday">
+            <i class="fas fa-calendar-day"></i> Sunday
+          </button>
+        </div>
+        
+        <div class="diet-actions">
+          <button class="btn btn-secondary" id="printPlan">
+            <i class="fas fa-print"></i> Print Plan
+          </button>
+          <button class="btn btn-primary" id="updateDietPlan">
+            <i class="fas fa-sync-alt"></i> Refresh Plan
+          </button>
+        </div>
+      </div>
+
+      <!-- Diet Plan Display -->
+      <div class="diet-plan-container" id="dietPlanContainer">
+        <!-- Diet plan will be generated here by JavaScript -->
+        <div class="empty-state">
+          <i class="fas fa-utensils empty-icon"></i>
+          <h3>No Diet Plan Generated Yet</h3>
+          <p>Complete your profile on the Home page to generate your personalized diet plan</p>
+          <a href="index.html#bmi" class="btn btn-primary">Go to Home Page</a>
+        </div>
+      </div>
+
+      <!-- Nutrition Summary -->
+      <div class="nutrition-summary" id="nutritionSummary">
+        <h2><i class="fas fa-chart-pie"></i> Weekly Nutrition Summary</h2>
+        <div class="nutrition-grid">
+          <div class="nutrition-card">
+            <div class="nutrition-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <h3>Total Calories</h3>
+            <p class="nutrition-value" id="totalCalories">--</p>
+            <p class="nutrition-label">per day</p>
+          </div>
+          
+          <div class="nutrition-card">
+            <div class="nutrition-icon">
+              <i class="fas fa-drumstick-bite"></i>
+            </div>
+            <h3>Protein</h3>
+            <p class="nutrition-value" id="proteinAmount">--</p>
+            <p class="nutrition-label">grams per day</p>
+          </div>
+          
+          <div class="nutrition-card">
+            <div class="nutrition-icon">
+              <i class="fas fa-bread-slice"></i>
+            </div>
+            <h3>Carbs</h3>
+            <p class="nutrition-value" id="carbsAmount">--</p>
+            <p class="nutrition-label">grams per day</p>
+          </div>
+          
+          <div class="nutrition-card">
+            <div class="nutrition-icon">
+              <i class="fas fa-oil-can"></i>
+            </div>
+            <h3>Fats</h3>
+            <p class="nutrition-value" id="fatsAmount">--</p>
+            <p class="nutrition-label">grams per day</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diet Tips -->
+      <div class="diet-tips">
+        <h2><i class="fas fa-lightbulb"></i> Diet Tips & Recommendations</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3><i class="fas fa-clock"></i> Meal Timing</h3>
+            <p>Eat every 3-4 hours to maintain metabolism. Don't skip breakfast!</p>
+          </div>
+          <div class="tip-card">
+            <h3><i class="fas fa-tint"></i> Hydration</h3>
+            <p>Drink at least 3-4 liters of water daily. Start your day with warm water.</p>
+          </div>
+          <div class="tip-card">
+            <h3><i class="fas fa-balance-scale"></i> Portion Control</h3>
+            <p>Use smaller plates and measure your food portions for better control.</p>
+          </div>
+          <div class="tip-card">
+            <h3><i class="fas fa-bed"></i> Sleep Well</h3>
+            <p>Aim for 7-8 hours of quality sleep for optimal metabolism and recovery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h2 class="logo">DietX</h2>
+          <p>Your personal fitness companion for a healthier lifestyle</p>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="diet.html">Diet Plan</a></li>
+            <li><a href="workout.html">Workout</a></li>
+            <li><a href="progress.html">Progress Tracker</a></li>
+            <li><a href="motivation.html">Motivation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> support@dietx.com</p>
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 DietX - Smart Diet Planner. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Diet page specific functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load user data and generate diet plan
+      const userData = getUserDetails();
+      
+      if (userData) {
+        // Update profile summary
+        updateProfileSummary(userData);
+        
+        // Generate diet plan
+        generateDietPlan();
+        
+        // Update nutrition summary
+        updateNutritionSummary(userData);
+      }
+      
+      // Day filter buttons
+      document.querySelectorAll('.diet-type-selector button').forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          document.querySelectorAll('.diet-type-selector button').forEach(btn => {
+            btn.classList.remove('active');
+          });
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          // Filter diet cards
+          const day = this.dataset.day;
+          filterDietCards(day);
+        });
+      });
+      
+      // Print plan button
+      document.getElementById('printPlan').addEventListener('click', function() {
+        window.print();
+      });
+      
+      // Refresh plan button
+      document.getElementById('updateDietPlan').addEventListener('click', function() {
+        generateDietPlan();
+      });
+      
+      // Mobile menu toggle
+      document.querySelector('.menu-toggle').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+      });
+      
+      function updateProfileSummary(userData) {
+        const bmi = calculateBMI(userData.weight, userData.height);
+        const bodyType = getBodyType(bmi);
+        const calories = getCalories(bmi, userData.goal, userData.gender, userData.activity);
+        
+        document.getElementById('profileSummary').innerHTML = `
+          <div class="profile-stats">
+            <div class="stat">
+              <span class="stat-label">Age</span>
+              <span class="stat-value">${userData.age} years</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Height</span>
+              <span class="stat-value">${userData.height} cm</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Weight</span>
+              <span class="stat-value">${userData.weight} kg</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Goal</span>
+              <span class="stat-value">${getGoalText(userData.goal)}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Diet Type</span>
+              <span class="stat-value">${userData.dietType === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Daily Calories</span>
+              <span class="stat-value">${calories} kcal</span>
+            </div>
+          </div>
+          <a href="index.html#bmi" class="btn btn-secondary">Edit Profile</a>
+        `;
+      }
+      
+      function getGoalText(goal) {
+        const goals = {
+          'lose': 'Lose Weight',
+          'maintain': 'Maintain Weight',
+          'gain': 'Gain Weight'
+        };
+        return goals[goal] || goal;
+      }
+      
+      function filterDietCards(day) {
+        const cards = document.querySelectorAll('.diet-day-card');
+        
+        cards.forEach(card => {
+          if (day === 'all' || card.dataset.day === day) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

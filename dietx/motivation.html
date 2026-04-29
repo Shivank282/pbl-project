@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivation - DietX</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="motivation-page">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">DietX</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="diet.html">Diet Plan</a></li>
+      <li><a href="workout.html">Workout</a></li>
+      <li><a href="progress.html">Progress Tracker 📈</a></li>
+      <li><a href="motivation.html" class="active">Motivation 🔥</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Motivation Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">Daily Motivation</h1>
+      <p class="page-subtitle">Stay inspired on your fitness journey with daily quotes, tips, and success stories</p>
+    </div>
+  </section>
+
+  <!-- Daily Motivation -->
+  <section class="motivation-section">
+    <div class="container">
+      <!-- Daily Quote -->
+      <div class="daily-quote-card">
+        <div class="quote-header">
+          <h2><i class="fas fa-quote-left"></i> Quote of the Day</h2>
+          <button class="btn btn-secondary" id="refreshQuote">
+            <i class="fas fa-sync-alt"></i> New Quote
+          </button>
+        </div>
+        <div class="quote-content">
+          <p id="dailyQuote">"The only bad workout is the one that didn't happen."</p>
+          <p class="quote-author" id="quoteAuthor">- Unknown</p>
+        </div>
+        <div class="quote-actions">
+          <button class="btn-icon" id="copyQuote">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+          <button class="btn-icon" id="shareQuote">
+            <i class="fas fa-share"></i> Share
+          </button>
+          <button class="btn-icon" id="saveQuote">
+            <i class="fas fa-bookmark"></i> Save
+          </button>
+        </div>
+      </div>
+
+      <!-- Motivation Grid -->
+      <div class="motivation-grid">
+        <div class="motivation-card tip-card">
+          <div class="motivation-icon">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <h3>Fitness Tip</h3>
+          <p id="fitnessTip">Consistency is more important than intensity. Small daily improvements lead to big results over time.</p>
+          <button class="btn-text" id="newTip">New Tip</button>
+        </div>
+        
+        <div class="motivation-card challenge-card">
+          <div class="motivation-icon">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <h3>Daily Challenge</h3>
+          <p id="dailyChallenge">Do 50 push-ups (can be split throughout the day).</p>
+          <div class="challenge-actions">
+            <button class="btn btn-secondary" id="markComplete">
+              <i class="fas fa-check"></i> Mark Complete
+            </button>
+            <button class="btn-text" id="newChallenge">New Challenge</button>
+          </div>
+        </div>
+        
+        <div class="motivation-card stats-card">
+          <div class="motivation-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Your Stats</h3>
+          <div class="stats-content" id="motivationStats">
+            <p>Complete your profile to see personalized stats</p>
+            <a href="index.html#bmi" class="btn btn-secondary">Complete Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Stories -->
+      <div class="success-stories">
+        <h2><i class="fas fa-star"></i> Success Stories</h2>
+        <div class="stories-container">
+          <div class="story-card">
+            <div class="story-image">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?fit=crop&w=300&h=200&q=80" alt="Success Story">
+            </div>
+            <div class="story-content">
+              <h3>Sarah's Transformation</h3>
+              <p>"Lost 25kg in 6 months with DietX! The personalized plans made all the difference."</p>
+              <div class="story-stats">
+                <span><i class="fas fa-weight"></i> -25kg</span>
+                <span><i class="fas fa-clock"></i> 6 months</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="story-card">
+            <div class="story-image">
+              <img src="https://images.unsplash.com/photo-1534367507877-0edd93bd013b?fit=crop&w=300&h=200&q=80" alt="Success Story">
+            </div>
+            <div class="story-content">
+              <h3>Mike's Fitness Journey</h3>
+              <p>"Gained 10kg of muscle and transformed my lifestyle with consistent workouts."</p>
+              <div class="story-stats">
+                <span><i class="fas fa-muscle"></i> +10kg muscle</span>
+                <span><i class="fas fa-clock"></i> 8 months</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="story-card">
+            <div class="story-image">
+              <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?fit=crop&w=300&h=200&q=80" alt="Success Story">
+            </div>
+            <div class="story-content">
+              <h3>Priya's Health Revival</h3>
+              <p>"Reversed my prediabetes and gained energy with DietX's balanced meal plans."</p>
+              <div class="story-stats">
+                <span><i class="fas fa-heart"></i> Health improved</span>
+                <span><i class="fas fa-clock"></i> 4 months</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motivation Gallery -->
+      <div class="motivation-gallery">
+        <h2><i class="fas fa-images"></i> Motivation Gallery</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?fit=crop&w=300&h=200&q=80" alt="Fitness Motivation">
+            <div class="gallery-overlay">
+              <p>Every rep counts</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?fit=crop&w=300&h=200&q=80" alt="Fitness Motivation">
+            <div class="gallery-overlay">
+              <p>Push your limits</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1534367507877-0edd93bd013b?fit=crop&w=300&h=200&q=80" alt="Fitness Motivation">
+            <div class="gallery-overlay">
+              <p>Consistency is key</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?fit=crop&w=300&h=200&q=80" alt="Fitness Motivation">
+            <div class="gallery-overlay">
+              <p>Healthy lifestyle</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Affirmations -->
+      <div class="affirmations">
+        <h2><i class="fas fa-comment-dots"></i> Daily Affirmations</h2>
+        <div class="affirmation-cards">
+          <div class="affirmation-card">
+            <p>I am committed to my health and fitness goals.</p>
+          </div>
+          <div class="affirmation-card">
+            <p>Every healthy choice I make brings me closer to my goals.</p>
+          </div>
+          <div class="affirmation-card">
+            <p>I have the power to transform my body and mind.</p>
+          </div>
+          <div class="affirmation-card">
+            <p>I celebrate every small victory on my fitness journey.</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="generateAffirmations">
+          <i class="fas fa-magic"></i> Generate New Affirmations
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h2 class="logo">DietX</h2>
+          <p>Your personal fitness companion for a healthier lifestyle</p>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="diet.html">Diet Plan</a></li>
+            <li><a href="workout.html">Workout</a></li>
+            <li><a href="progress.html">Progress Tracker</a></li>
+            <li><a href="motivation.html">Motivation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> support@dietx.com</p>
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 DietX - Smart Diet Planner. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Motivation page specific functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load user data
+      const userData = getUserDetails();
+      
+      // Initialize motivation content
+      generateQuote();
+      generateFitnessTip();
+      generateDailyChallenge();
+      updateMotivationStats(userData);
+      
+      // Event listeners
+      document.getElementById('refreshQuote').addEventListener('click', generateQuote);
+      document.getElementById('newTip').addEventListener('click', generateFitnessTip);
+      document.getElementById('newChallenge').addEventListener('click', generateDailyChallenge);
+      document.getElementById('markComplete').addEventListener('click', markChallengeComplete);
+      document.getElementById('generateAffirmations').addEventListener('click', generateAffirmations);
+      document.getElementById('copyQuote').addEventListener('click', copyQuote);
+      document.getElementById('shareQuote').addEventListener('click', shareQuote);
+      document.getElementById('saveQuote').addEventListener('click', saveQuote);
+      
+      // Mobile menu toggle
+      document.querySelector('.menu-toggle').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+      });
+      
+      // Quote functionality
+      const quotes = [
+        {
+          text: "The only bad workout is the one that didn't happen.",
+          author: "Unknown"
+        },
+        {
+          text: "Your body can stand almost anything. It's your mind you have to convince.",
+          author: "Unknown"
+        },
+        {
+          text: "Don't wish for a good body, work for it.",
+          author: "Unknown"
+        },
+        {
+          text: "The hardest part is getting started. The rest is just persistence.",
+          author: "Unknown"
+        },
+        {
+          text: "Success isn't always about greatness. It's about consistency.",
+          author: "Dwayne Johnson"
+        },
+        {
+          text: "The only way to do great work is to love what you do.",
+          author: "Steve Jobs"
+        },
+        {
+          text: "Believe you can and you're halfway there.",
+          author: "Theodore Roosevelt"
+        },
+        {
+          text: "It never gets easier, you just get stronger.",
+          author: "Unknown"
+        }
+      ];
+      
+      function generateQuote() {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        const quote = quotes[randomIndex];
+        
+        document.getElementById('dailyQuote').textContent = `"${quote.text}"`;
+        document.getElementById('quoteAuthor').textContent = `- ${quote.author}`;
+      }
+      
+      function copyQuote() {
+        const quote = document.getElementById('dailyQuote').textContent;
+        const author = document.getElementById('quoteAuthor').textContent;
+        const fullText = `${quote} ${author}`;
+        
+        navigator.clipboard.writeText(fullText).then(() => {
+          alert('Quote copied to clipboard!');
+        });
+      }
+      
+      function shareQuote() {
+        const quote = document.getElementById('dailyQuote').textContent;
+        const author = document.getElementById('quoteAuthor').textContent;
+        const text = `${quote} ${author} - Shared from DietX Fitness App`;
+        
+        if (navigator.share) {
+          navigator.share({
+            title: 'Daily Fitness Quote',
+            text: text,
+            url: window.location.href
+          });
+        } else {
+          // Fallback for browsers that don't support Web Share API
+          navigator.clipboard.writeText(text).then(() => {
+            alert('Quote copied to clipboard! You can now share it.');
+          });
+        }
+      }
+      
+      function saveQuote() {
+        const quote = document.getElementById('dailyQuote').textContent;
+        const author = document.getElementById('quoteAuthor').textContent;
+        
+        // Get saved quotes from localStorage
+        let savedQuotes = JSON.parse(localStorage.getItem('savedQuotes')) || [];
+        
+        // Add new quote if not already saved
+        const newQuote = { text: quote, author: author, date: new Date().toISOString() };
+        const exists = savedQuotes.some(q => q.text === quote);
+        
+        if (!exists) {
+          savedQuotes.push(newQuote);
+          localStorage.setItem('savedQuotes', JSON.stringify(savedQuotes));
+          alert('Quote saved to your collection!');
+        } else {
+          alert('This quote is already in your collection.');
+        }
+      }
+      
+      // Fitness tips
+      const fitnessTips = [
+        "Consistency is more important than intensity. Small daily improvements lead to big results over time.",
+        "Drink a glass of water before every meal to help control appetite and stay hydrated.",
+        "Get at least 7-8 hours of sleep each night for optimal recovery and metabolism.",
+        "Incorporate strength training into your routine to build muscle and boost metabolism.",
+        "Don't skip breakfast! It kickstarts your metabolism and provides energy for the day.",
+        "Track your progress with photos and measurements, not just scale weight.",
+        "Find a workout buddy or join a fitness community for accountability and motivation.",
+        "Listen to your body - rest when needed, but don't confuse rest with laziness."
+      ];
+      
+      function generateFitnessTip() {
+        const randomIndex = Math.floor(Math.random() * fitnessTips.length);
+        document.getElementById('fitnessTip').textContent = fitnessTips[randomIndex];
+      }
+      
+      // Daily challenges
+      const dailyChallenges = [
+        "Do 50 push-ups (can be split throughout the day).",
+        "Drink 3 liters of water today.",
+        "Take a 30-minute walk during your lunch break.",
+        "Do 100 squats throughout the day.",
+        "Skip sugary drinks and desserts for the day.",
+        "Try a new healthy recipe for dinner.",
+        "Do 10 minutes of stretching before bed.",
+        "Take the stairs instead of the elevator all day."
+      ];
+      
+      function generateDailyChallenge() {
+        const randomIndex = Math.floor(Math.random() * dailyChallenges.length);
+        document.getElementById('dailyChallenge').textContent = dailyChallenges[randomIndex];
+      }
+      
+      function markChallengeComplete() {
+        const challenge = document.getElementById('dailyChallenge').textContent;
+        
+        // Get completed challenges from localStorage
+        let completedChallenges = JSON.parse(localStorage.getItem('completedChallenges')) || [];
+        
+        // Add today's challenge
+        const today = new Date().toISOString().split('T')[0];
+        const todayChallenge = { challenge: challenge, date: today };
+        
+        // Check if already completed today
+        const alreadyCompleted = completedChallenges.some(c => c.date === today);
+        
+        if (!alreadyCompleted) {
+          completedChallenges.push(todayChallenge);
+          localStorage.setItem('completedChallenges', JSON.stringify(completedChallenges));
+          
+          // Update stats
+          updateMotivationStats(userData);
+          
+          alert('Great job! Challenge marked as complete. Keep up the good work!');
+        } else {
+          alert("You've already completed a challenge today. Great work!");
+        }
+      }
+      
+      function updateMotivationStats(userData) {
+        const statsContainer = document.getElementById('motivationStats');
+        
+        if (!userData) {
+          statsContainer.innerHTML = `
+            <p>Complete your profile to see personalized stats</p>
+            <a href="index.html#bmi" class="btn btn-secondary">Complete Profile</a>
+          `;
+          return;
+        }
+        
+        // Get progress data
+        const progressData = JSON.parse(localStorage.getItem('progressData')) || [];
+        const completedChallenges = JSON.parse(localStorage.getItem('completedChallenges')) || [];
+        
+        // Calculate stats
+        const daysTracked = [...new Set(progressData.map(entry => entry.date))].length;
+        const challengesCompleted = completedChallenges.length;
+        
+        // Get consistency percentage
+        const consistentEntries = progressData.filter(entry => 
+          entry.dietFollowed === 'fully' && entry.workoutDone === 'yes'
+        ).length;
+        const consistency = progressData.length > 0 ? Math.round((consistentEntries / progressData.length) * 100) : 0;
+        
+        statsContainer.innerHTML = `
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-label">Days Tracked</span>
+              <span class="stat-value">${daysTracked}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Challenges Completed</span>
+              <span class="stat-value">${challengesCompleted}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Consistency</span>
+              <span class="stat-value">${consistency}%</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Current Streak</span>
+              <span class="stat-value">${calculateCurrentStreak(progressData)} days</span>
+            </div>
+          </div>
+        `;
+      }
+      
+      function calculateCurrentStreak(progressData) {
+        if (progressData.length === 0) return 0;
+        
+        // Sort by date descending
+        const sortedData = [...progressData].sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        let streak = 0;
+        let currentDate = new Date();
+        
+        // Check for consecutive days with entries
+        for (let i = 0; i < sortedData.length; i++) {
+          const entryDate = new Date(sortedData[i].date);
+          const diffDays = Math.floor((currentDate - entryDate) / (1000 * 60 * 60 * 24));
+          
+          if (diffDays === streak) {
+            streak++;
+          } else {
+            break;
+          }
+        }
+        
+        return streak;
+      }
+      
+      // Affirmations
+      const affirmationTemplates = [
+        "I am {positive_adj} about my health and fitness goals.",
+        "Every {healthy_choice} I make brings me closer to my goals.",
+        "I have the {power} to transform my body and mind.",
+        "I celebrate every {small_victory} on my fitness journey.",
+        "My body is becoming {stronger} and {healthier} every day.",
+        "I am {committed} to making {positive_changes} in my life.",
+        "I {deserve} to feel {energetic} and {confident} in my body.",
+        "I am {proud} of the {progress} I've made so far."
+      ];
+      
+      const positiveAdjs = ["committed", "dedicated", "passionate", "excited", "motivated"];
+      const healthyChoices = ["healthy choice", "nutritious meal", "workout session", "good decision"];
+      const powers = ["power", "strength", "ability", "capacity"];
+      const smallVictories = ["small victory", "step forward", "achievement", "milestone"];
+      const strongerHealthier = [["stronger", "healthier"], ["fitter", "leaner"], ["more energetic", "more vibrant"]];
+      const committedPositive = [["committed", "positive changes"], ["dedicated", "healthy choices"], ["focused", "better decisions"]];
+      const deserveEnergeticConfident = [["deserve", "energetic", "confident"], ["worthy", "strong", "proud"], ["entitled", "healthy", "happy"]];
+      const proudProgress = [["proud", "progress"], ["happy", "improvements"], ["excited", "transformation"]];
+      
+      function generateAffirmations() {
+        const affirmationCards = document.querySelectorAll('.affirmation-card p');
+        
+        affirmationCards.forEach((card, index) => {
+          let affirmation = affirmationTemplates[index % affirmationTemplates.length];
+          
+          // Replace placeholders with random values
+          affirmation = affirmation.replace('{positive_adj}', getRandomItem(positiveAdjs));
+          affirmation = affirmation.replace('{healthy_choice}', getRandomItem(healthyChoices));
+          affirmation = affirmation.replace('{power}', getRandomItem(powers));
+          affirmation = affirmation.replace('{small_victory}', getRandomItem(smallVictories));
+          
+          // Handle multiple replacements
+          if (affirmation.includes('{stronger}') && affirmation.includes('{healthier}')) {
+            const pair = getRandomItem(strongerHealthier);
+            affirmation = affirmation.replace('{stronger}', pair[0]).replace('{healthier}', pair[1]);
+          }
+          
+          if (affirmation.includes('{committed}') && affirmation.includes('{positive_changes}')) {
+            const pair = getRandomItem(committedPositive);
+            affirmation = affirmation.replace('{committed}', pair[0]).replace('{positive_changes}', pair[1]);
+          }
+          
+          if (affirmation.includes('{deserve}') && affirmation.includes('{energetic}') && affirmation.includes('{confident}')) {
+            const triple = getRandomItem(deserveEnergeticConfident);
+            affirmation = affirmation.replace('{deserve}', triple[0]).replace('{energetic}', triple[1]).replace('{confident}', triple[2]);
+          }
+          
+          if (affirmation.includes('{proud}') && affirmation.includes('{progress}')) {
+            const pair = getRandomItem(proudProgress);
+            affirmation = affirmation.replace('{proud}', pair[0]).replace('{progress}', pair[1]);
+          }
+          
+          card.textContent = affirmation;
+        });
+      }
+      
+      function getRandomItem(array) {
+        return array[Math.floor(Math.random() * array.length)];
+      }
+      
+      // Initialize affirmations
+      generateAffirmations();
+    });
+  </script>
+</body>
+</html>
